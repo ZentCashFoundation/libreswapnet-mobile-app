@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset Manager - Administration Portal - LibreSwapNet</title>
+  <link rel="stylesheet" type="text/css" href="../assets/vendors/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="../assets/css/fonts.css">
+  <link rel="stylesheet" type="text/css" href="../assets/css/main.css">
+  <link rel="stylesheet" type="text/css" href="../assets/css/admin-asset.css">
+  <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+	<div class="container-fluid">
+		<a class="navbar-brand" href=".../"><img alt="LibreSwapNet" loading="lazy" src="../assets/images/libreswapnet.png" height="48"> <span class="logo-text">Libre<span class="logo-text-p1">Sw</span><span class="logo-text-p2">ap</span>Net</span></a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+			<div class="navbar-nav">
+				<a class="nav-item" href="../">Home</a>
+				<a class="nav-item" href="../markets.html">Markets</a>
+				<a class="nav-item" href="../trade.html">Trade</a>
+			</div>
+			<div class="nav-item dropdown">
+              	<div class="nav-link user-menu" role="menu" data-bs-toggle="dropdown" aria-expanded="false">
+					<div class="user-menu-image">
+						<img id="user-image" src="../assets/images/user.webp">
+					</div>
+					<div id="user-menu-username">Username</div>
+				</div>
+				<div class="dropdown-menu">
+					<div><a id="wallet-user-link" class="nav-item nav-item-user-menu" href="../wallet.html">Wallet</a></div>
+					<div><a id="transactions-link" class="nav-item nav-item-user-menu" href="../transactions.html">Transactions</a></div>
+                    <div><a id="transactions-link" class="nav-item nav-item-user-menu" href="../profile.html">Profile</a></div>
+					<div><a id="close-session-btn" onclick="closeSession()" class="nav-item nav-item-user-menu">Close Session</a></div>
+				</div>
+            </div>
+       		<button class="register-login-btn" onclick="window.location.href='../auth.html'" style="display: initial;">Register / Login</button>
+		</div>
+	</div>
+</nav>
+<div id="toast"></div>
+<div class="section-listing">
+    <!-- HEADER -->
+    <div class="listing-top-header">
+        <h1 class="listing-title">Asset Manager</h1>
+    </div>
+    <!-- CARD -->  
+        <div class="listing-card">
+            <div class="row">
+                <details name="asset-manager">    
+                    <summary>
+                        <span class="assets-list-full-title">Assets List</span>
+                    </summary>    
+                        
+                    <div class="assets-list-full-row assets-list-full-header">
+                        <div>Ticker</div>
+                        <div>Name</div>
+                        <div>Type</div>
+                        <div>Network Default</div>
+                        <div>Decimals</div>
+                        <div>Contract Address</div>
+                        <div>Requires Memo</div>
+                        <div>Confirmations Required</div>
+                        <div>Maintenance Mode</div>
+                        <div>Deposit Enabled</div>
+                        <div>Withdraw Enabled</div>
+                        <div>Trade Enabled</div>
+                        <div>Min Deposit</div>
+                        <div>Min Withdraw</div>
+                        <div>Network Fee</div>
+                        <div>Withdraw Fee</div>
+                        <div>CoinMarketCap</div>
+                        <div>Coingecko</div>
+                    </div>    
+                    <div id="assets-list-full-container-body"></div>
+                </details>
+                <details name="asset-manager">
+                    <summary>
+                        <span class="add-you-asset-title">Add Asset</span>
+                    </summary>
+                    <div class="row-part">
+                        <div class="col-12 col-xl-6">
+                            <label for="name">Name:</label>
+                            <input class="form-control"	id="name" placeholder="Name">
+                            <label for="ticker">Ticker:</label>
+                            <input class="form-control" id="ticker" placeholder="Ticker">
+                            <label for="type">Type:</label>
+                            <select class="form-control" id="type" placeholder="Type">
+                                <option>UTXO</option>
+                                <option>CRYPTONOTE</option>
+                                <option>TURTLENOTE</option>
+                                <option>ZANONOTE</option>
+                            </select>
+                            <label for="network_default">Network Default:</label>
+                            <select class="form-control" id="network_default" placeholder="Network Default">
+                                <option>Mainnet</option>
+                            </select>  
+                            <label for="decimals">Decimals:</label>
+                            <input class="form-control"	id="decimals" placeholder="Decimals">
+                            <label for="facial_decimals">Facial Decimals:</label>
+                            <input class="form-control"	id="facial_decimals" placeholder="Facial Decimals">
+                            <label for="network_fee">Default Network Fee:</label>
+                            <input class="form-control"	id="network_fee" placeholder="Default Network Fee">
+                            <label for="confirmations_required">Confirmations:</label>
+                            <input class="form-control"	id="confirmations_required" placeholder="Confirmations Required">
+                        </div>
+                        <div class="col-12 col-xl-6">
+                            <label for="rpc_url">RPC URL:</label>
+                            <input class="form-control"	id="rpc_url" placeholder="RPC URL">
+                            <label for="min_deposit">Min Deposit:</label>
+                            <input class="form-control"	id="min_deposit" placeholder="Min Deposit">
+                            <label for="min_withdraw">Min Withdraw:</label>
+                            <input class="form-control"	id="min_withdraw" placeholder="Min Withdraw">
+                            <label for="withdraw_fee">Withdraw Fee:</label>
+                            <input class="form-control"	id="withdraw_fee" placeholder="Withdraw Fee">
+                            <label for="network_fee">Network Fee:</label>
+                            <input class="form-control"	id="network_fee" placeholder="Network Fee">
+                            <label for="usd_value">USD Value:</label>
+                            <input class="form-control"	id="usd_value" placeholder="USD Value">
+                            <label for="contract_address">Contract Address:</label>
+                            <input class="form-control"	id="contract_address" placeholder="Contract Address">
+                            <legend>Requires Memo:<legend>
+                            <input type="checkbox" name="requires_memo" value="0" id="requires_memo">
+                        </div>
+
+                        <div class="col-12 col-xl-6">
+                            <label for="website">Website:</label>
+                            <input class="form-control"	id="website" placeholder="Website">
+                            <label for="icon_url">Logo URL:</label>
+                            <input class="form-control"	id="icon_url" placeholder="Logo URL">
+                            <label for="explorer_tx_url">Explorer TX URL:</label>
+                            <input class="form-control"	id="explorer_tx_url" placeholder="Explorer TX URL">
+                            <label for="explorer_address_url">Explorer Address URL:</label>
+                            <input class="form-control"	id="explorer_address_url" placeholder="Explorer Address">
+                        </div>
+                    </div>
+                    <div class="row-part">    
+                        <div class="col-12 col-xl-6">
+                            <div class="row">
+                                <div class="col-12 col-xl-6">   
+                                <legend>Deposit Enabled:<legend>
+                                <input type="checkbox" name="deposit_enabled" value="0" id="deposit_enabled">
+                                </div>
+                                <div class="col-12 col-xl-6">
+                                <legend>Withdraw Enabled:<legend>
+                                <input type="checkbox" name="withdraw_enabled" value="0" id="withdraw_enabled">
+                                </div>
+                                <div class="col-12 col-xl-6">
+                                <legend>Trade Enabled:<legend>
+                                <input type="checkbox" name="trade_enabled" value="0" id="trade_enabled">
+                                </div>
+                                <div class="col-12 col-xl-6">
+                                <legend>Maintenance Enabled:<legend>
+                                <input type="checkbox" name="maintenance_mode" value="0" id="maintenance_mode">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-xl-6">     
+                            <label for="coinmarketcap">Coinmarketcap:</label>
+                            <input class="form-control"	id="coinmarketcap" placeholder="Coinmarketcap">
+                            <label for="coingecko">Coingecko:</label>
+                            <input class="form-control"	id="coingecko" placeholder="Coingecko">
+                        </div>
+                    </div>
+                    <div class="add-you-assets">
+                        <button  onclick="sendAsset()"> Add Asset</button>
+                    </div>
+                </details>
+                <details name="asset-manager">
+                    <summary>
+                        <span class="add-you-asset-title">Modify Asset</span>
+                    </summary> 
+                            <label for="ticker_mod">Ticker:</label>
+                            <input class="form-control" id="ticker_mod" placeholder="Ticker">
+                            <label for="field">Field:</label>
+                            <select class="form-control" id="field" placeholder="Field">
+                                <option>name</option>
+                                <option>type</option>
+                                <option>network_default</option>
+                                <option>rpc_url</option>
+                                <option>decimals</option>
+                                <option>facial_decimals</option>
+                                <option>contract_address</option>
+                                <option>requires_memo</option>
+                                <option>confirmations_required</option>
+                                <option>explorer_tx_url</option>
+                                <option>explorer_address_url</option>
+                                <option>deposit_enabled</option>
+                                <option>withdraw_enabled</option>
+                                <option>trade_enabled</option>
+                                <option>maintenance_mode</option>
+                                <option>min_deposit</option>
+                                <option>min_withdraw</option>
+                                <option>withdraw_fee</option>
+                                <option>network_fee</option>
+                                <option>usd_value</option>
+                                <option>icon_url</option>
+                                <option>website</option>
+                                <option>coinmarketcap</option>
+                                <option>coingecko</option>                                                                
+                            </select>
+                            <label for="value">Value:</label>
+                            <input class="form-control"	id="value" placeholder="Value">
+                            <div class="add-you-assets">
+                                <button  onclick="sendModifyAsset()"> Modify Asset</button>
+                            </div>
+                </details>
+            </div>
+    </div>
+</div>    
+
+<a href="./" class="section-return-page"></a>
+
+<section class="footer">
+	<div class="row">
+	    <div class="col-12 col-sm-12 col-md-12 col-lg-6 text-center">
+            <img class="footer-logo" loading="lazy"  alt="libreswapnet-wordmark" src="../assets/images/libreswapnet-wordmark.png">
+            <p class="footer-description"></p>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6">
+            <div class="row">
+                <div class="col-12 col-sm-6 col-md-6 col-lg-6">
+                  <h4>Resources</h4>
+				  <a class="footer-item" href="../system-status.html">System Status</a>
+                  <a class="footer-item" href="../fees.html">Fees</a>
+				  <a class="footer-item" href="../listing.html">Listing</a>                
+				</div>   
+				<div class="col-12 col-sm-6 col-md-6 col-lg-6"> 
+                  <h4>Legal</h4>
+                  <a class="footer-item" href="../cookie-policy.html">Cookie Policy</a>
+                  <a class="footer-item" href="../privacy-policy.html">Privacy Policy</a>
+                  <a class="footer-item" href="../terms-of-service.html">Terms of Service</a>
+                </div>
+            </div>  
+        </div>
+		<hr>
+		<div class="footer-copyright">		     
+		<p>Copyright © <span id="currentyear">2026</span> LibreSwapNet. All rights reserved.</p>
+		</div>
+	</div>		
+</section>
+
+    <script src="../assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api.js"></script> 
+    <script src="../assets/js/admin-api.js"></script>  
+    <script src="../assets/js/admin-assets.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
